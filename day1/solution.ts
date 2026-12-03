@@ -32,6 +32,7 @@ async function findTopThreeID(): Promise<void> {
     idCounts[id] = (idCounts[id] ?? 0) + 1;
   }
 
+  /*
   const topThreeID = Object.entries(idCounts)
     .sort(([, countA], [, countB]) => countB - countA)
     .slice(0, 3)
@@ -42,7 +43,32 @@ async function findTopThreeID(): Promise<void> {
     productOfTopThree *= Number(id);
   }
 
-  console.log(productOfTopThree);
+  const bottomThreeID = Object.entries(idCounts)
+    .sort(([, countA], [, countB]) => countB - countA)
+    .slice(-3)
+    .map(([id]) => id);
+
+  let productOfBottomThree = 1;
+  for (let id of bottomThreeID) {
+    productOfBottomThree *= Number(id);
+  }
+  */
+  const sortedIdList = Object.entries(idCounts)
+    .sort(([, countA], [, countB]) => countA - countB)
+    .map(([id]) => Number(id));
+
+  let productOfTopThree = 1;
+  let productOfBottomThree = 1;
+  for (let id of sortedIdList.slice(-3)) {
+    productOfTopThree *= id;
+  }
+  for (let id of sortedIdList.slice(0, 3)) {
+    productOfBottomThree *= id;
+  }
+
+  console.log(
+    `Product of top3: ${productOfTopThree}\nProduct of last3: ${productOfBottomThree}`,
+  );
 }
 
 findTopThreeID();
