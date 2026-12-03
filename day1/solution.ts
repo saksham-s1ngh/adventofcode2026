@@ -29,7 +29,7 @@ async function findTopThreeID(): Promise<void> {
   */
   const idCounts: Record<string, number> = {};
   for (const id of idList) {
-    idCounts[id] = (idCounts[id] || 0) + 1;
+    idCounts[id] = (idCounts[id] ?? 0) + 1;
   }
 
   const topThreeID = Object.entries(idCounts)
