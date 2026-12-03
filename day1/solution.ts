@@ -12,11 +12,12 @@ async function findTopThreeID(): Promise<void> {
   }
 
   // Split lines and filter out empty strings
-  const id_list: string[] = data.split("\n").filter((id) => id.trim() !== "");
+  const idList: string[] = data.split("\n").filter((id) => id.trim() !== "");
 
   // 1. Build frequency map
   // I first used a custom object ( { [key: string]: number} )
   //  then found "Record" exists.
+  /*
   const id_occurence_count: { [id: string]: number } = {};
   for (let crate_id of id_list) {
     if (id_occurence_count.hasOwnProperty(crate_id)) {
@@ -25,11 +26,23 @@ async function findTopThreeID(): Promise<void> {
       id_occurence_count[crate_id] = 1;
     }
   }
+  */
+  const idCounts: Record<string, number> = {};
+  for (const id of idList) {
+    idCounts[id] = (idCounts[id] || 0) + 1;
+  }
 
-  const sortedDictionary = Object.entries(id_occurence_count)
-    .sort((a, b) => b[1] - a[1])
-    .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {});
-  console.log(sortedDictionary);
+  const topThreeID = Object.entries(idCounts)
+    .sort(([, countA], [, countB]) => countB - countA)
+    .slice(0, 3)
+    .map(([id]) => id);
+
+  let productOfTopThree = 1;
+  for (let id of topThreeID) {
+    productOfTopThree *= Number(id);
+  }
+
+  console.log(productOfTopThree);
 }
 
 findTopThreeID();
